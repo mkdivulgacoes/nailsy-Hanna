@@ -131,6 +131,21 @@
   .rev-form .btn{width:100%}
   .nota{margin-top:.8rem;font-size:.8rem;color:var(--muted);text-align:center;min-height:1.3em}
 
+  /* Painel discreto */
+  .adm{font-size:.6rem;opacity:.22;margin-left:.7rem}
+  .adm-box{position:fixed;left:12px;bottom:12px;z-index:90;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:.5rem;box-shadow:var(--shadow);font-size:.75rem}
+  .adm-box[hidden],.adm-bar[hidden]{display:none}
+  .adm-box form{display:flex;gap:.3rem}
+  .adm-box input{width:110px;padding:.35rem .5rem;border:1px solid var(--line);border-radius:8px;font:inherit}
+  .adm-box button{border:none;background:var(--rose-dark);color:#fff;border-radius:8px;padding:.35rem .6rem;font:inherit;cursor:pointer}
+  .adm-box #admFechar{background:#e5e0e1;color:#333}
+  .adm-box small{display:block;margin-top:.3rem;color:#b3261e;min-height:1em}
+  .adm-bar{position:fixed;left:12px;bottom:12px;z-index:90;background:#2d1119;color:#fff;border-radius:999px;padding:.3rem .5rem .3rem .9rem;font-size:.7rem;display:flex;gap:.6rem;align-items:center}
+  .adm-bar button{background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:999px;padding:.15rem .6rem;cursor:pointer;font:inherit}
+  .rev{position:relative}
+  .rev .del{position:absolute;top:.6rem;right:.6rem;z-index:2;background:#b3261e;color:#fff;border:none;border-radius:999px;padding:.25rem .8rem;font-size:.75rem;cursor:pointer}
+  .aviso-pub{font-size:.8rem;color:var(--muted);margin-bottom:1.2rem;text-align:center}
+
   /* CTA */
   .cta{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;border-radius:30px;padding:3.5rem 2rem;text-align:center;position:relative;overflow:hidden}
   .cta::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.08);top:-120px;right:-80px}
@@ -255,7 +270,7 @@
 
       <form class="rev-form reveal" id="revForm" novalidate>
         <h3>Deixe sua avaliação</h3>
-        <p class="sub">Leva menos de 1 minuto. Ela chega direto no WhatsApp do studio.</p>
+        <p class="sub" id="subForm">Leva menos de 1 minuto.</p>
 
         <div class="field">
           <label style="text-align:center">Sua nota</label>
@@ -283,9 +298,10 @@
         </div>
         <label class="check">
           <input type="checkbox" id="autorizaCli">
-          <span>Autorizo o studio a publicar minha avaliação (e minha foto, se eu enviar) neste site.</span>
+          <span>Autorizo publicar minha avaliação (e minha foto, se eu enviar) no site. <em>Sem marcar, ela vai só para o WhatsApp do studio.</em></span>
         </label>
-        <button class="btn btn-primary" type="submit">💬 Enviar avaliação pelo WhatsApp</button>
+        <input type="text" id="siteCli" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
+        <button class="btn btn-primary" type="submit" id="btnForm">⭐ Publicar minha avaliação</button>
         <p class="nota" id="notaMsg" aria-live="polite"></p>
       </form>
     </div>
@@ -310,13 +326,23 @@
       <a data-wpp="geral" href="#">WhatsApp</a>
       <a id="linkInsta" href="#" target="_blank" rel="noopener">Instagram</a>
     </div>
-    <div class="copy">© <span id="ano"></span> Todos os direitos reservados.</div>
+    <div class="copy">© <span id="ano"></span> Todos os direitos reservados.<a href="#" id="admBtn" class="adm" aria-label="Painel">nails</a></div>
   </div>
 </footer>
 
 <a class="wpp-float" data-wpp="geral" href="#" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 32 32"><path d="M16.003 3C9.373 3 4 8.373 4 15.003c0 2.65.87 5.1 2.34 7.08L4.8 28l6.07-1.51A11.94 11.94 0 0 0 16 27.006C22.63 27.006 28 21.633 28 15.003S22.633 3 16.003 3zm0 21.83a9.8 9.8 0 0 1-5-1.37l-.36-.21-3.6.9.96-3.5-.24-.37a9.8 9.8 0 1 1 8.24 4.55zm5.4-7.34c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.67.15s-.77.96-.94 1.16c-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.63.71.23 1.36.2 1.88.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
 </a>
+
+<div id="admBox" class="adm-box" hidden>
+  <form id="admForm">
+    <input type="password" id="admSenha" placeholder="••••••" autocomplete="current-password" aria-label="Senha">
+    <button type="submit">Entrar</button>
+    <button type="button" id="admFechar" aria-label="Fechar">✕</button>
+  </form>
+  <small id="admMsg" aria-live="polite"></small>
+</div>
+<div id="admBar" class="adm-bar" hidden><span>Painel</span><button id="admSair" type="button">sair</button></div>
 
 <script>
 /* =========================================================
@@ -328,6 +354,12 @@ const CONFIG = {
   instagram: "https://instagram.com/designhannanails",
   avisoAgenda: "Agenda aberta para novos horários"   // Deixe "" para esconder
 };
+
+/* Avaliações públicas (Firebase): preencha com os dados do seu projeto.
+   Enquanto estiver vazio, as avaliações são enviadas por WhatsApp.
+   A SENHA do painel NÃO fica aqui: ela fica guardada no Firebase. */
+const FIREBASE = { apiKey: "AIzaSyCa7LASi8ZR0whR8wC4rNRaPArO4f2r1iY", authDomain: "hanna-nails.firebaseapp.com", projectId: "hanna-nails", appId: "1:684130710092:web:be8ccdd0b6892f13b23ae9" };
+const ADMIN_EMAIL = "painel@designhannanails.com";   // e-mail do usuário criado no Firebase (pode ser inventado, ex: painel@designhannanails.com)
 
 /* Fotos dos serviços (já embutidas no arquivo) */
 const FOTO = {
@@ -403,46 +435,141 @@ SERVICOS.forEach(s => {
 });
 
 /* ---------- Avaliações ---------- */
+const FIREBASE_ON = !!(FIREBASE.apiKey && FIREBASE.projectId);
 const estrelas = n => "★".repeat(n) + "☆".repeat(5 - n);
 const esc = t => String(t).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const lerLS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const gravarLS = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
 const revLista = document.getElementById("revLista");
-if (AVALIACOES.length){
-  const media = AVALIACOES.reduce((a, r) => a + r.nota, 0) / AVALIACOES.length;
-  const resumo = document.getElementById("revResumo");
-  resumo.innerHTML = `<strong>${media.toFixed(1).replace(".", ",")}</strong><span class="stars">${estrelas(Math.round(media))}</span><small>${AVALIACOES.length} ${AVALIACOES.length === 1 ? "avaliação" : "avaliações"}</small>`;
-  resumo.style.display = "flex";
-  AVALIACOES.forEach(r => {
+const revResumo = document.getElementById("revResumo");
+const revVazio = document.getElementById("revVazio");
+let ehAdmin = false;
+let ultimas = AVALIACOES;
+
+function desenharAvaliacoes(lista){
+  ultimas = lista;
+  revLista.innerHTML = "";
+  if (!lista.length){
+    revResumo.style.display = "none";
+    revVazio.style.display = "block";
+    return;
+  }
+  revVazio.style.display = "none";
+  const notas = lista.map(r => Math.min(5, Math.max(1, Math.round(Number(r.nota)) || 5)));
+  const media = notas.reduce((a, n) => a + n, 0) / notas.length;
+  revResumo.innerHTML = `<strong>${media.toFixed(1).replace(".", ",")}</strong><span class="stars">${estrelas(Math.round(media))}</span><small>${lista.length} ${lista.length === 1 ? "avaliação" : "avaliações"}</small>`;
+  revResumo.style.display = "flex";
+  lista.forEach((r, i) => {
+    /* fotos do banco são sempre "data:image/jpeg"; as da lista fixa são caminhos de arquivo */
+    const foto = r.id ? (String(r.foto || "").startsWith("data:image/jpeg;base64,") ? r.foto : "") : (r.foto || "");
     const d = document.createElement("article");
-    d.className = "rev reveal";
+    d.className = "rev";
     d.innerHTML = `
-      ${r.foto ? `<img src="${esc(r.foto)}" alt="Unhas de ${esc(r.nome || "cliente")}" loading="lazy">` : ""}
+      ${ehAdmin && r.id ? `<button class="del" type="button" data-id="${esc(r.id)}">Excluir</button>` : ""}
+      ${foto ? `<img src="${esc(foto)}" alt="Unhas de ${esc(r.nome || "cliente")}" loading="lazy">` : ""}
       <div class="rev-body">
-        <span class="stars">${estrelas(r.nota)}</span>
+        <span class="stars">${estrelas(notas[i])}</span>
         ${r.texto ? `<p>${esc(r.texto)}</p>` : ""}
         <span class="who">${esc(r.nome || "Cliente")}${r.servico ? " · " + esc(r.servico) : ""}</span>
       </div>`;
     revLista.appendChild(d);
   });
-} else {
-  document.getElementById("revVazio").style.display = "block";
+}
+desenharAvaliacoes(AVALIACOES);
+
+revLista.addEventListener("click", async e => {
+  const b = e.target.closest(".del");
+  if (!b || !window.excluirAvaliacao) return;
+  if (!confirm("Excluir esta avaliação?")) return;
+  try { await window.excluirAvaliacao(b.dataset.id); }
+  catch (err) { console.error(err); alert("Não foi possível excluir."); }
+});
+
+/* ---------- Banco de avaliações (Firebase) ---------- */
+function comprimirFoto(file){
+  return new Promise((ok, erro) => {
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const k = Math.min(1, 800 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * k);
+      c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      let q = .75, out = c.toDataURL("image/jpeg", q);
+      while (out.length > 300000 && q > .35){ q -= .1; out = c.toDataURL("image/jpeg", q); }
+      URL.revokeObjectURL(url);
+      out.length < 390000 ? ok(out) : erro(new Error("foto muito grande"));
+    };
+    img.onerror = () => erro(new Error("foto inválida"));
+    img.src = url;
+  });
 }
 
-/* Formulário de avaliação */
+async function iniciarFirebase(){
+  const V = "10.12.2";
+  const [app, fs, au] = await Promise.all([
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-app.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-firestore.js`),
+    import(`https://www.gstatic.com/firebasejs/${V}/firebase-auth.js`)
+  ]);
+  const a = app.initializeApp(FIREBASE);
+  const db = fs.getFirestore(a);
+  const auth = au.getAuth(a);
+  const col = fs.collection(db, "avaliacoes");
+
+  fs.onSnapshot(
+    fs.query(col, fs.orderBy("criadoEm", "desc"), fs.limit(60)),
+    snap => desenharAvaliacoes(snap.docs.map(d => ({ id: d.id, ...d.data() }))),
+    err => console.error("Avaliações:", err)
+  );
+
+  window.publicarAvaliacao = async ({ nome, nota, texto, servico, fotoArq }) => {
+    const dados = { nota, criadoEm: fs.serverTimestamp() };
+    if (nome) dados.nome = nome;
+    if (texto) dados.texto = texto;
+    if (servico) dados.servico = servico;
+    if (fotoArq) dados.foto = await comprimirFoto(fotoArq);
+    await fs.addDoc(col, dados);
+  };
+  window.excluirAvaliacao = id => fs.deleteDoc(fs.doc(db, "avaliacoes", id));
+  window.entrarAdmin = senha => au.signInWithEmailAndPassword(auth, ADMIN_EMAIL, senha);
+  window.sairAdmin = () => au.signOut(auth);
+
+  au.onAuthStateChanged(auth, u => {
+    ehAdmin = !!u && u.email === ADMIN_EMAIL;
+    document.getElementById("admBar").hidden = !ehAdmin;
+    desenharAvaliacoes(ultimas);
+  });
+}
+if (FIREBASE_ON) iniciarFirebase().catch(err => console.error("Firebase:", err));
+
+/* ---------- Formulário ---------- */
 const servSel = document.getElementById("servCli");
 SERVICOS.forEach(s => { const o = document.createElement("option"); o.value = s.nome; o.textContent = s.nome; servSel.appendChild(o); });
 
+const btnForm = document.getElementById("btnForm");
+const chkAut = document.getElementById("autorizaCli");
+function atualizarBotao(){
+  const publica = FIREBASE_ON && chkAut.checked;
+  btnForm.textContent = publica ? "⭐ Publicar minha avaliação" : "💬 Enviar pelo WhatsApp";
+  document.getElementById("subForm").textContent = publica
+    ? "Sua avaliação aparece no site na hora."
+    : "Ela chega direto no WhatsApp do studio, sem ser publicada.";
+}
+chkAut.addEventListener("change", atualizarBotao);
+atualizarBotao();
+
 let notaEscolhida = 0;
 const starsEl = document.getElementById("stars");
+const pintarEstrelas = n => [...starsEl.children].forEach((x, k) => x.classList.toggle("on", k < n));
 for (let i = 1; i <= 5; i++){
   const b = document.createElement("button");
   b.type = "button"; b.textContent = "★";
   b.setAttribute("role", "radio");
   b.setAttribute("aria-label", `${i} de 5 estrelas`);
-  b.addEventListener("click", () => {
-    notaEscolhida = i;
-    [...starsEl.children].forEach((x, k) => x.classList.toggle("on", k < i));
-  });
+  b.addEventListener("click", () => { notaEscolhida = i; pintarEstrelas(i); });
   starsEl.appendChild(b);
 }
 
@@ -455,16 +582,40 @@ fotoInput.addEventListener("change", () => {
   else prev.style.display = "none";
 });
 
-document.getElementById("revForm").addEventListener("submit", async e => {
+const revForm = document.getElementById("revForm");
+revForm.addEventListener("submit", async e => {
   e.preventDefault();
   const msg = document.getElementById("notaMsg");
+  if (document.getElementById("siteCli").value) return;            /* anti-robô */
   if (!notaEscolhida){ msg.textContent = "Escolha de 1 a 5 estrelas ⭐"; return; }
 
   const nome = document.getElementById("nomeCli").value.trim();
   const servico = servSel.value;
   const comentario = document.getElementById("textoCli").value.trim();
-  const autoriza = document.getElementById("autorizaCli").checked;
+  const autoriza = chkAut.checked;
 
+  /* Autorizou: publica direto no site */
+  if (FIREBASE_ON && autoriza){
+    if (!window.publicarAvaliacao){ msg.textContent = "Carregando… tente de novo em instantes."; return; }
+    if (Date.now() - Number(lerLS("revUltima") || 0) < 120000){
+      msg.textContent = "Você acabou de enviar uma avaliação. Aguarde um pouquinho 💖"; return;
+    }
+    btnForm.disabled = true;
+    msg.textContent = "Enviando…";
+    try {
+      await window.publicarAvaliacao({ nome, nota: notaEscolhida, texto: comentario, servico, fotoArq });
+      gravarLS("revUltima", String(Date.now()));
+      revForm.reset(); notaEscolhida = 0; pintarEstrelas(0); fotoArq = null; prev.style.display = "none";
+      msg.textContent = "Obrigada! Sua avaliação foi publicada 💖";
+    } catch (err){
+      console.error(err);
+      msg.textContent = "Não foi possível enviar agora. Tente novamente.";
+    }
+    btnForm.disabled = false;
+    return;
+  }
+
+  /* Não autorizou (ou sem banco configurado): envia só por WhatsApp */
   const texto =
     `Olá! Quero deixar minha avaliação 💖\n` +
     `Nota: ${estrelas(notaEscolhida)} (${notaEscolhida}/5)\n` +
@@ -473,8 +624,6 @@ document.getElementById("revForm").addEventListener("submit", async e => {
     (comentario ? `Comentário: ${comentario}\n` : "") +
     `Autorizo publicar no site: ${autoriza ? "Sim" : "Não"}` +
     (fotoArq ? "\n📸 Foto das minhas unhas anexada" : "");
-
-  /* Com foto: o celular abre o compartilhamento (escolha WhatsApp + contato do studio) */
   if (fotoArq && navigator.canShare && navigator.canShare({ files: [fotoArq] })){
     try {
       await navigator.share({ files: [fotoArq], text: texto });
@@ -489,6 +638,27 @@ document.getElementById("revForm").addEventListener("submit", async e => {
     ? "WhatsApp aberto! Anexe a foto das suas unhas 📎 na conversa para completar."
     : "Obrigada pela avaliação! 💖";
 });
+
+/* ---------- Painel discreto ("nails") ---------- */
+const admBtn = document.getElementById("admBtn");
+const admBox = document.getElementById("admBox");
+const admSenha = document.getElementById("admSenha");
+const admMsg = document.getElementById("admMsg");
+if (!FIREBASE_ON) admBtn.style.display = "none";
+admBtn.addEventListener("click", e => { e.preventDefault(); admBox.hidden = false; admSenha.focus(); });
+document.getElementById("admFechar").addEventListener("click", () => { admBox.hidden = true; admMsg.textContent = ""; admSenha.value = ""; });
+document.getElementById("admForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!window.entrarAdmin){ admMsg.textContent = "Aguarde…"; return; }
+  admMsg.textContent = "…";
+  try {
+    await window.entrarAdmin(admSenha.value);
+    admSenha.value = ""; admMsg.textContent = ""; admBox.hidden = true;
+  } catch (err){
+    admMsg.textContent = "Senha incorreta";
+  }
+});
+document.getElementById("admSair").addEventListener("click", () => window.sairAdmin && window.sairAdmin());
 
 /* Botões gerais de WhatsApp */
 document.querySelectorAll('[data-wpp="geral"]').forEach(a => {
