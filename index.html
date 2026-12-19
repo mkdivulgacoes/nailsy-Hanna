@@ -98,16 +98,28 @@
   .step p{color:var(--muted);font-size:.9rem}
 
   /* Avaliações */
-  .rev-summary{display:flex;align-items:center;justify-content:center;gap:.8rem;margin-bottom:2rem;flex-wrap:wrap}
-  .rev-summary strong{font-family:'Cormorant Garamond',serif;font-size:2.6rem;color:var(--rose-dark);line-height:1}
-  .rev-summary small{color:var(--muted);font-size:.88rem}
-  .stars{color:var(--gold);letter-spacing:2px;font-size:1.15rem;line-height:1}
-  .rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.4rem;margin-bottom:3rem}
-  .rev{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}
-  .rev img{width:100%;height:230px;object-fit:cover;display:block}
-  .rev-body{padding:1.3rem;display:flex;flex-direction:column;gap:.5rem}
-  .rev-body p{font-size:.92rem}
-  .rev-body .who{color:var(--muted);font-size:.82rem;font-weight:500}
+  .stars{color:var(--gold);letter-spacing:2px;font-size:1.1rem;line-height:1;display:inline-block}
+  .stars i{font-style:normal}
+  .stars b{font-weight:400;color:#e6d9dd}
+  .rev-summary{display:flex;align-items:center;justify-content:center;gap:2rem;margin:0 auto 2.4rem;max-width:560px;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.4rem 1.8rem;box-shadow:var(--shadow);flex-wrap:wrap}
+  .rs-left{display:flex;flex-direction:column;align-items:center;gap:.35rem}
+  .rs-left strong{font-family:'Cormorant Garamond',serif;font-size:3.4rem;color:var(--rose-dark);line-height:1}
+  .rs-left small{color:var(--muted);font-size:.82rem}
+  .rs-bars{flex:1;min-width:200px;display:grid;gap:.4rem}
+  .rs-row{display:grid;grid-template-columns:2.2rem 1fr 1.6rem;align-items:center;gap:.6rem;font-size:.78rem;color:var(--muted)}
+  .rs-row span:last-child{text-align:right}
+  .rs-track{height:7px;border-radius:99px;background:var(--rose-soft);overflow:hidden}
+  .rs-track i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#b78a3f);border-radius:99px}
+  .rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.4rem;margin-bottom:3rem}
+  .rev{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;padding:1.5rem;display:flex;flex-direction:column;gap:.8rem;transition:transform .25s,box-shadow .25s}
+  .rev:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .rev-top{display:flex;align-items:center;gap:.8rem}
+  .rev-avatar{width:46px;height:46px;flex:none;border-radius:50%;background:linear-gradient(135deg,var(--rose),var(--rose-dark));color:#fff;display:grid;place-items:center;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:1.5rem}
+  .rev-name{display:block;font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;line-height:1.1;color:var(--ink)}
+  .rev-date{display:block;font-size:.75rem;color:var(--muted);margin-top:.15rem}
+  .rev-serv{align-self:flex-start;background:var(--rose-soft);color:var(--rose-dark);font-size:.75rem;font-weight:500;padding:.25rem .8rem;border-radius:999px}
+  .rev-text{font-size:.95rem;line-height:1.65;color:var(--ink);overflow-wrap:anywhere}
+  .rev-photo{width:100%;height:220px;object-fit:cover;border-radius:14px;display:block}
   .rev-empty{text-align:center;color:var(--muted);margin-bottom:2.4rem}
   .rev-form{max-width:640px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:24px;padding:2rem;box-shadow:var(--shadow)}
   .rev-form h3{font-size:1.9rem;margin-bottom:.3rem;text-align:center}
@@ -447,6 +459,16 @@ const revVazio = document.getElementById("revVazio");
 let ehAdmin = false;
 let ultimas = AVALIACOES;
 
+const iniciais = nome => (String(nome || "").trim().charAt(0) || "💅").toUpperCase();
+const estrelasHtml = n => `<span class="stars" role="img" aria-label="${n} de 5 estrelas"><i>${"★".repeat(n)}</i><b>${"★".repeat(5 - n)}</b></span>`;
+function dataBonita(v){
+  try {
+    const d = v && v.toDate ? v.toDate() : (v ? new Date(v) : null);
+    if (!d || isNaN(d)) return "";
+    return d.toLocaleDateString("pt-BR", { month: "short", year: "numeric" }).replace(".", "");
+  } catch (e) { return ""; }
+}
+
 function desenharAvaliacoes(lista){
   ultimas = lista;
   revLista.innerHTML = "";
@@ -458,21 +480,38 @@ function desenharAvaliacoes(lista){
   revVazio.style.display = "none";
   const notas = lista.map(r => Math.min(5, Math.max(1, Math.round(Number(r.nota)) || 5)));
   const media = notas.reduce((a, n) => a + n, 0) / notas.length;
-  revResumo.innerHTML = `<strong>${media.toFixed(1).replace(".", ",")}</strong><span class="stars">${estrelas(Math.round(media))}</span><small>${lista.length} ${lista.length === 1 ? "avaliação" : "avaliações"}</small>`;
+  const cont = [0, 0, 0, 0, 0, 0];
+  notas.forEach(n => cont[n]++);
+  revResumo.innerHTML = `
+    <div class="rs-left">
+      <strong>${media.toFixed(1).replace(".", ",")}</strong>
+      ${estrelasHtml(Math.round(media))}
+      <small>${lista.length} ${lista.length === 1 ? "avaliação" : "avaliações"}</small>
+    </div>
+    <div class="rs-bars">
+      ${[5, 4, 3, 2, 1].map(n => `<div class="rs-row"><span>${n} ★</span><span class="rs-track"><i style="width:${Math.round(cont[n] / lista.length * 100)}%"></i></span><span>${cont[n]}</span></div>`).join("")}
+    </div>`;
   revResumo.style.display = "flex";
   lista.forEach((r, i) => {
     /* fotos do banco são sempre "data:image/jpeg"; as da lista fixa são caminhos de arquivo */
     const foto = r.id ? (String(r.foto || "").startsWith("data:image/jpeg;base64,") ? r.foto : "") : (r.foto || "");
+    const data = dataBonita(r.criadoEm || r.data);
+    const nome = r.nome || "Cliente";
     const d = document.createElement("article");
     d.className = "rev";
     d.innerHTML = `
       ${ehAdmin && r.id ? `<button class="del" type="button" data-id="${esc(r.id)}">Excluir</button>` : ""}
-      ${foto ? `<img src="${esc(foto)}" alt="Unhas de ${esc(r.nome || "cliente")}" loading="lazy">` : ""}
-      <div class="rev-body">
-        <span class="stars">${estrelas(notas[i])}</span>
-        ${r.texto ? `<p>${esc(r.texto)}</p>` : ""}
-        <span class="who">${esc(r.nome || "Cliente")}${r.servico ? " · " + esc(r.servico) : ""}</span>
-      </div>`;
+      <div class="rev-top">
+        <div class="rev-avatar" aria-hidden="true">${esc(iniciais(nome))}</div>
+        <div>
+          <strong class="rev-name">${esc(nome)}</strong>
+          ${data ? `<span class="rev-date">${esc(data)}</span>` : ""}
+        </div>
+      </div>
+      ${r.servico ? `<span class="rev-serv">${esc(r.servico)}</span>` : ""}
+      ${estrelasHtml(notas[i])}
+      ${r.texto ? `<p class="rev-text">“${esc(r.texto)}”</p>` : ""}
+      ${foto ? `<img class="rev-photo" src="${esc(foto)}" alt="Unhas de ${esc(nome)}" loading="lazy">` : ""}`;
     revLista.appendChild(d);
   });
 }
