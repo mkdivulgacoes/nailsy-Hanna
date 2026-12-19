@@ -344,7 +344,6 @@ const SERVICOS = [
   { nome: "Gel na Tips",           desc: "Alongamento com visual bonito e acabamento uniforme.",             preco: "R$ 60,00", icone: "💅", foto: FOTO.tips, pos: "center 55%" },
   { nome: "Esmaltação em Gel",     desc: "Cor intensa e brilho para completar seu visual.",                  preco: "R$ 25,00", icone: "🎨", foto: FOTO.esmalt, pos: "center 58%" },
   { nome: "Banho de Gel nos Pés",  desc: "Um cuidado extra para seus pés também entrarem no clima.",         preco: "R$ 40,00", icone: "🦶", foto: FOTO.pes, pos: "center 60%" },
-  { nome: "Unha em Gel",           desc: "Alongamento com presença e beleza para ocasiões especiais.",       preco: "R$ 65,00", icone: "👑" },
   { nome: "Adicionais / Detalhes", desc: "Pequenos detalhes para personalizar seu resultado.",               preco: "R$ 1,00",  icone: "🌸" }
 ];
 
@@ -506,34 +505,3 @@ document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>
 </html>
-<script>
-// ===== COLE AS AVALIAÇÕES ENTRE AS CRASES =====
-const COLADAS = [
-
-// AVALIAÇÃO 1
-``,
-
-// AVALIAÇÃO 2
-``,
-
-// AVALIAÇÃO 3
-``,
-
-// NOVAS AQUI
-];
-
-// ===== NÃO MEXA DAQUI PARA BAIXO =====
-COLADAS.filter(t => t.trim()).forEach(t => {
-  const card = document.createElement('div');
-  card.className = 'rev';
-  const body = document.createElement('div');
-  body.className = 'rev-body';
-  const p = document.createElement('p');
-  p.style.whiteSpace = 'pre-line';
-  p.textContent = t.trim().replace(/\*/g, '');
-  body.appendChild(p);
-  card.appendChild(body);
-  document.getElementById('revLista').appendChild(card);
-  document.getElementById('revVazio').style.display = 'none';
-});
-</script>
